@@ -1,0 +1,46 @@
+<div class="quiz-detail-container">
+  <h2 class="quiz-title">Quiz: {{ quiz?.title }}</h2>
+  <div *ngIf="timeUp && showScore" class="quiz-timeup">⏰ Time's up! Quiz ended.</div>
+  <div class="quiz-score" *ngIf="showScore">Your Score: {{score}} / {{questions.length}}</div>
+  <div *ngIf="noQuestions" class="quiz-no-questions">No questions are available for this quiz. Please contact the admin or try another quiz.</div>
+  <div class="quiz-progress-bar">
+    <div class="quiz-progress" [style.width.%]="((currentIndex+1)/questions.length)*100"></div>
+  </div>
+  <div class="quiz-progress-label">Question {{ currentIndex + 1 }} of {{ questions.length }}</div>
+  <div class="quiz-timer" *ngIf="timerEnabled">
+    <span>⏰ Time Left: {{ timeLeft }}s</span>
+  </div>
+  <div class="quiz-question-card animate-fade" *ngIf="currentQuestion && !showScore">
+    <img *ngIf="currentQuestion.pictureUrl" [src]="currentQuestion.pictureUrl" alt="Question image" class="quiz-question-image" />
+    <div class="question-text">{{ currentQuestion.question }}</div>
+    <div *ngIf="currentQuestion.type === 'mcq'">
+      <div *ngFor="let opt of currentQuestion.options" class="quiz-option">
+        <label>
+          <input type="radio" name="answer{{currentIndex}}" [value]="opt" [(ngModel)]="answers[currentQuestion.id]" (change)="showFeedback=false"> {{ opt }}
+        </label>
+      </div>
+    </div>
+    <div *ngIf="currentQuestion.type === 'truefalse'">
+      <label class="quiz-option"><input type="radio" name="answer{{currentIndex}}" value="true" [(ngModel)]="answers[currentQuestion.id]" (change)="showFeedback=false"> True</label>
+      <label class="quiz-option"><input type="radio" name="answer{{currentIndex}}" value="false" [(ngModel)]="answers[currentQuestion.id]" (change)="showFeedback=false"> False</label>
+    </div>
+    <div *ngIf="currentQuestion.type === 'fill'">
+      <input type="text" [(ngModel)]="answers[currentQuestion.id]" (input)="showFeedback=false" class="quiz-fill-input">
+    </div>
+    <div class="quiz-feedback" *ngIf="showFeedback">
+      <span [ngClass]="{'correct': lastWasCorrect, 'incorrect': !lastWasCorrect}">
+        {{ lastWasCorrect ? '✔️ Correct!' : '❌ Incorrect.' }}
+      </span>
+    </div>
+  </div>
+  <div class="quiz-actions" *ngIf="!showScore">
+    <button (click)="prevQuestion()" [disabled]="currentIndex === 0">Previous</button>
+    <button (click)="nextQuestion()" [disabled]="currentIndex === questions.length - 1">Next</button>
+    <button (click)="checkAnswer()">Check</button>
+    <button (click)="submitQuiz()" [disabled]="questions.length === 0">Submit</button>
+  </div>
+  <div *ngIf="earnedBadge" class="quiz-badge">
+    <span>🏅 Achievement: Perfect Score!</span>
+  </div>
+</div>
+

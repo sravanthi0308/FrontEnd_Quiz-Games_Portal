@@ -1,0 +1,14 @@
+<div class="game-container">
+  <h2>Sudoku (4x4 Demo)</h2>
+  <form (ngSubmit)="checkSudoku()">
+    <table class="sudoku-board">
+      <tr *ngFor="let row of [0,1,2,3]; let i = index">
+        <td *ngFor="let col of [0,1,2,3]; let j = index">
+          <input type="text" maxlength="1" [(ngModel)]="board[i][j]" name="cell-{{i}}-{{j}}" [readonly]="!!fixed[i][j]" />
+        </td>
+      </tr>
+    </table>
+    <button type="submit">Check Solution</button>
+  </form>
+  <div *ngIf="sudokuResult" class="sudoku-result">{{ sudokuResult }}</div>
+</div>

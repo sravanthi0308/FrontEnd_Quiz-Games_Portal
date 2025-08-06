@@ -1,0 +1,26 @@
+<div class="game-container">
+  <h2>Logic Puzzle: Who Owns the Fish?</h2>
+  <div class="puzzle-description">
+    <p>There are three houses in a row, each painted a different color: Red, Blue, and Green.<br>
+    Each house is lived in by a person with a different pet: Cat, Bird, or Fish.<br>
+    <b>Clues:</b></p>
+    <ol>
+      <li>The Red house is on the left of the Green house.</li>
+      <li>The person in the Red house owns the Cat.</li>
+      <li>The Blue house is not at either end.</li>
+      <li>The Bird is not in the Blue house.</li>
+      <li>The Green house is immediately to the right of the Red house.</li>
+    </ol>
+    <p>Who owns the Fish? (Red, Blue, or Green house?)</p>
+  </div>
+  <form (ngSubmit)="answer && checkAnswer()" #puzzleForm="ngForm">
+    <select [(ngModel)]="answer" name="answer" required>
+      <option value="">Select House</option>
+      <option value="Red">Red</option>
+      <option value="Blue">Blue</option>
+      <option value="Green">Green</option>
+    </select>
+    <button type="submit" [disabled]="!answer">Submit</button>
+  </form>
+  <div *ngIf="result" class="puzzle-result">{{ result }}</div>
+</div>

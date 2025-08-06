@@ -1,0 +1,11 @@
+<div class="profile-container">
+  <h2>User Profile</h2>
+  <div class="avatar" [ngStyle]="{ 'background-image': 'url(' + avatarUrl + ')' }">
+    <span *ngIf="!avatarUrl">👤</span>
+  </div>
+  <div class="username">{{ username }}</div>
+  <div class="badges">
+    <span *ngFor="let badge of badges" class="badge">🏅 {{ badge }}</span>
+  </div>
+  <p>(Avatar upload, badge logic coming soon!)</p>
+</div>

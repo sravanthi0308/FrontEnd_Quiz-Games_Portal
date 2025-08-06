@@ -1,0 +1,23 @@
+<h2>Create Question</h2>
+<form (ngSubmit)="createQuestion()" #questionForm="ngForm">
+  <label>Quiz ID: <input name="quizId" [(ngModel)]="question.quizId" required></label><br>
+  <label>Type: 
+    <select name="type" [(ngModel)]="question.type" required>
+      <option value="mcq">MCQ</option>
+      <option value="truefalse">True/False</option>
+      <option value="fill">Fill-in-the-blank</option>
+    </select>
+  </label><br>
+  <label>Question: <input name="question" [(ngModel)]="question.question" required></label><br>
+  <div *ngIf="question.type === 'mcq'">
+    <label>Options (comma separated): <input name="options" [(ngModel)]="optionsStr"></label><br>
+  </div>
+  <label>Answer: <input name="answer" [(ngModel)]="question.answer" required></label><br>
+  <label>Picture URL: <input name="pictureUrl" [(ngModel)]="question.pictureUrl"></label><br>
+  <label>Or Upload Image: <input type="file" (change)="onFileChange($event)"></label><br>
+  <div *ngIf="question.pictureUrl">
+    <img [src]="question.pictureUrl" alt="Preview" style="max-width:160px;max-height:120px;margin:0.7rem 0;border-radius:8px;box-shadow:0 1px 6px #bbb;">
+  </div>
+  <button type="submit" [disabled]="questionForm.invalid">Create Question</button>
+</form>
+<div *ngIf="success">Question created successfully!</div>

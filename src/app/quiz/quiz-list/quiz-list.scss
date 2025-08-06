@@ -1,0 +1,70 @@
+.quiz-bg-gradient {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #7c4dff 0%, #42a5f5 40%, #ffb300 70%, #ef5350 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 0;
+  margin: 0;
+}
+
+.quiz-list-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2.5rem 2.2rem 2.2rem 2.2rem;
+  background: rgba(255,255,255,0.96);
+  border-radius: 26px;
+  box-shadow: 0 8px 36px 0 #7c4dff33, 0 0 0 4px #ffb30044;
+  border: 2.5px solid #42a5f5;
+  text-align: center;
+  position: relative;
+  transition: box-shadow 0.2s, border 0.2s;
+}
+.quiz-list-container:hover {
+  box-shadow: 0 14px 48px 0 #ffb30077, 0 0 0 6px #42a5f555;
+  border: 2.5px solid #ffb300;
+}
+
+.quiz-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.quiz-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #7c4dff 0%, #42a5f5 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px 0 #ffb30033;
+  border: 2px solid #42a5f5;
+  transition: box-shadow 0.15s, border 0.15s, background 0.18s;
+}
+.quiz-card:hover {
+  box-shadow: 0 8px 32px 0 #ef535077, 0 0 0 3px #ffb30077;
+  border: 2px solid #ffb300;
+  background: linear-gradient(90deg, #ef5350 0%, #42a5f5 60%, #7c4dff 100%);
+}
+.quiz-detail-btn {
+  display: inline-block;
+  margin-left: 1.5rem;
+  padding: 0.6rem 1.8rem;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7c4dff 0%, #42a5f5 40%, #ffb300 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.08rem;
+  text-decoration: none;
+  box-shadow: 0 2px 12px 0 #ffb30044;
+  border: 2px solid #42a5f5;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.18s, border 0.18s;
+  letter-spacing: 0.01em;
+}
+.quiz-detail-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  background: linear-gradient(90deg, #ef5350 0%, #42a5f5 60%, #7c4dff 100%);
+  box-shadow: 0 6px 24px 0 #42a5f577;
+  border: 2px solid #ffb300;
+}

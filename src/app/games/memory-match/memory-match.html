@@ -1,0 +1,11 @@
+<div class="game-container">
+  <h2>Memory Match</h2>
+  <div class="memory-board">
+    <div *ngFor="let card of cards; let i = index" class="memory-card" [class.matched]="card.matched" (click)="flipCard(i)">
+      <span *ngIf="card.flipped || card.matched">{{ card.emoji }}</span>
+      <span *ngIf="!card.flipped && !card.matched">❓</span>
+    </div>
+  </div>
+  <div class="memory-status" *ngIf="matchedCount === cards.length">🎉 All pairs matched! Well done!</div>
+  <button (click)="resetGame()">Restart</button>
+</div>

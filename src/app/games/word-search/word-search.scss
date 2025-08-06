@@ -1,0 +1,67 @@
+.word-search-bg {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #7c4dff 0%, #42a5f5 40%, #ffb300 70%, #ef5350 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 0;
+  margin: 0;
+}
+
+.game-container {
+  max-width: 600px;
+  margin: 2.5rem auto;
+  padding: 2.5rem 2rem 2rem 2rem;
+  background: rgba(255,255,255,0.96);
+  border-radius: 26px;
+  box-shadow: 0 8px 36px 0 #7c4dff33, 0 0 0 4px #ffb30044;
+  border: 2.5px solid #42a5f5;
+  text-align: center;
+  position: relative;
+  transition: box-shadow 0.2s, border 0.2s;
+}
+.game-container:hover {
+  box-shadow: 0 14px 48px 0 #ffb30077, 0 0 0 6px #42a5f555;
+  border: 2.5px solid #ffb300;
+}
+.wordsearch-board table {
+  margin: 1rem auto;
+  border-collapse: collapse;
+}
+.wordsearch-board td {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1.5px solid #bdbdbd;
+  font-size: 1.3rem;
+  text-align: center;
+  vertical-align: middle;
+  background: #f7f7ff;
+  font-weight: 600;
+}
+.wordsearch-words ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+}
+.wordsearch-words li {
+  display: inline-block;
+  margin: 0 0.7rem 0.7rem 0;
+  padding: 0.5rem 1.1rem;
+  background: #e3f2fd;
+  border-radius: 13px;
+  font-weight: 500;
+  font-size: 1.08rem;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.wordsearch-words li.found {
+  background: #43a047;
+  color: #fff;
+  text-decoration: line-through;
+}
+.wordsearch-status {
+  margin-top: 1.2rem;
+  font-weight: 600;
+  color: #43a047;
+  font-size: 1.15rem;
+}

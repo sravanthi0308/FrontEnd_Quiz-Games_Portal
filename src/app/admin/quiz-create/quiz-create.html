@@ -1,0 +1,7 @@
+<h2>Create Quiz</h2>
+<form (ngSubmit)="createQuiz()" #quizForm="ngForm">
+  <label>Title: <input name="title" [(ngModel)]="quiz.title" required></label><br>
+  <label>Description: <input name="description" [(ngModel)]="quiz.description" required></label><br>
+  <button type="submit" [disabled]="quizForm.invalid">Create Quiz</button>
+</form>
+<div *ngIf="success">Quiz created successfully!</div>

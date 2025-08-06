@@ -1,0 +1,17 @@
+<div class="game-container">
+  <h2>Word Search</h2>
+  <div class="wordsearch-board">
+    <table>
+      <tr *ngFor="let row of grid">
+        <td *ngFor="let cell of row">{{ cell }}</td>
+      </tr>
+    </table>
+  </div>
+  <div class="wordsearch-words">
+    <h4>Find these words:</h4>
+    <ul>
+      <li *ngFor="let word of words" [class.found]="foundWords.includes(word)" (click)="toggleWord(word)">{{ word }}</li>
+    </ul>
+  </div>
+  <div *ngIf="foundWords.length === words.length" class="wordsearch-status">🎉 All words found! Well done!</div>
+</div>

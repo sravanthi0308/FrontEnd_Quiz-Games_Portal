@@ -1,0 +1,87 @@
+<!-- <div style="color: red;">[DEBUG] QuizList component loaded</div> -->
+<div class="quiz-bg-gradient">
+  <div class="quiz-list-container">
+    <h2 class="quiz-heading">🎉 Available Quizzes</h2>
+    <div *ngIf="quizzes.length === 0" class="empty-message">No quizzes available.</div>
+    <div class="quiz-card-list">
+      <div *ngFor="let quiz of quizzes; let i = index" class="quiz-card" [style.borderLeft]="'8px solid ' + cardColors[i % cardColors.length]">
+        <div class="quiz-info">
+          <div class="quiz-title">
+            <span class="quiz-icon" [style.color]="cardColors[i % cardColors.length]">&#9733;</span>
+            {{ quiz.title }}
+          </div>
+          <div class="quiz-desc" *ngIf="quiz.description">{{ quiz.description }}</div>
+        </div>
+        <a [routerLink]="['/quiz/list', quiz.id]" class="quiz-detail-btn">View Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  // For Angular template context (add to component if needed)
+  export const cardColors = ['#ff6f61', '#42a5f5', '#ab47bc', '#ffb300', '#26a69a', '#ef5350'];
+</script>
+<style>
+.quiz-bg-gradient {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%);
+  padding: 0;
+  margin: 0;
+}
+.quiz-list-container {
+
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px 0 rgba(0,0,0,0.08);
+}
+.quiz-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.quiz-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  background: #f8f9fa;
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,0.03);
+  transition: box-shadow 0.2s;
+}
+.quiz-card:hover {
+  box-shadow: 0 4px 16px 0 rgba(0,0,0,0.10);
+}
+.quiz-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1a237e;
+}
+.quiz-desc {
+  color: #555;
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+.quiz-detail-btn {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #536dfe 0%, #7c4dff 100%);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s;
+  box-shadow: 0 1px 4px 0 rgba(60,60,120,0.08);
+}
+.quiz-detail-btn:hover {
+  background: linear-gradient(90deg, #7c4dff 0%, #536dfe 100%);
+}
+.empty-message {
+  color: #999;
+  text-align: center;
+  margin: 2rem 0;
+}
+</style>

@@ -1,0 +1,10 @@
+<h2>Leaderboard</h2>
+<table>
+  <tr><th>Rank</th><th>User</th><th>Score</th><th>Time</th></tr>
+  <tr *ngFor="let entry of leaderboard; let i = index">
+    <td>{{ i + 1 }}</td>
+    <td>{{ entry.user }}</td>
+    <td>{{ entry.score }}</td>
+    <td>{{ entry.time }}s</td>
+  </tr>
+</table>

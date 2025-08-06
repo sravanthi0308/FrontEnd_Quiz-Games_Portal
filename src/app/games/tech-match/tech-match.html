@@ -1,0 +1,12 @@
+<div class="game-container">
+  <h2>Tech Memory Match</h2>
+  <div class="match-board">
+    <div class="match-column">
+      <div *ngFor="let term of left" class="match-term" [class.selected]="selectedLeft===term" [class.matched]="matches[term]" (click)="selectLeft(term)">{{ term }}</div>
+    </div>
+    <div class="match-column">
+      <div *ngFor="let match of right" class="match-term" [class.selected]="selectedRight===match" [class.matched]="object.values(matches).includes(match)" (click)="selectRight(match)">{{ match }}</div>
+    </div>
+  </div>
+  <div class="match-status" *ngIf="correct">🎉 All pairs matched! Well done!</div>
+</div>

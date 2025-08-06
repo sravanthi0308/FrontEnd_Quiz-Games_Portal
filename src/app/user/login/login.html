@@ -1,0 +1,10 @@
+<div class="login-container">
+  <h2>Welcome to the DevQuiz Nexus Portal!</h2>
+  <p class="login-welcome">Sign in to access quizzes, puzzles, and more.</p>
+  <form (ngSubmit)="login()">
+    <input type="text" placeholder="Username" [(ngModel)]="username" name="username" required />
+    <input type="password" placeholder="Password" [(ngModel)]="password" name="password" required />
+    <button type="submit">Login</button>
+  </form>
+  <div class="login-error" *ngIf="error">{{ error }}</div>
+</div>
